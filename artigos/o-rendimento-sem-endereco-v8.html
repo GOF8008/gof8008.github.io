@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O rendimento sem endereço — Infraestrutura financeira e regulação | Giuliano Tomazelli</title>
+<meta name="description" content="Artigo analítico de Giuliano Tomazelli sobre a Open BRL, a stablecoin em real da B3 e de seis instituições financeiras: a arquitetura anunciada, as variáveis distributivas não documentadas e a ausência de decisão estatal pública até 28 de novembro de 2026.">
+<meta name="author" content="Giuliano Tomazelli">
+<link rel="canonical" href="https://gof8008.github.io/artigos/o-rendimento-sem-endereco-v8.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gestão de Opções Futuras">
+<meta property="og:title" content="O rendimento sem endereço">
+<meta property="og:description" content="A arquitetura foi fixada antes da sua base pública, e o destino do rendimento das reservas — a variável que decide quem ganha — não foi divulgado.">
+<meta property="og:url" content="https://gof8008.github.io/artigos/o-rendimento-sem-endereco-v8.html">
+<meta property="og:image" content="https://gof8008.github.io/img/og-gof.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gestão de Opções Futuras — Lucidez no presente, soberania no futuro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O rendimento sem endereço">
+<meta name="twitter:description" content="A arquitetura foi fixada antes da sua base pública, e o destino do rendimento das reservas — a variável que decide quem ganha — não foi divulgado.">
+<meta name="twitter:image" content="https://gof8008.github.io/img/og-gof.png">
+<meta name="twitter:image:alt" content="Gestão de Opções Futuras — Lucidez no presente, soberania no futuro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15243f; --navy-2:#22375c; --navy-3:#33507e;
+    --orange:#e07a28; --orange-soft:#f0a25a; --orange-tint:#fbeede;
+    --ink:#202733; --ink-soft:#4a525f; --paper:#fff;
+    --line:#dde1e8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{overflow-x:hidden;max-width:100%}
+  body{background:#EDF0F3;font-family:'Source Sans 3',system-ui,sans-serif;
+       color:var(--ink);-webkit-font-smoothing:antialiased;
+       padding:16px 10px 240px}
+  .page{width:100%;max-width:760px;margin:0 auto;background:var(--paper);
+        border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(18,41,63,.15)}
+
+  header{background:var(--navy);color:#fff;padding:34px clamp(16px,4vw,48px) 30px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;
+                border-radius:50%;background:radial-gradient(circle at center,rgba(224,122,40,.22),transparent 68%)}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;z-index:2}
+  .brand-mark{width:34px;height:34px;border:2px solid var(--orange);border-radius:50%;
+              display:flex;align-items:center;justify-content:center;flex:none;
+              font-family:'Playfair Display',serif;font-weight:800;font-size:16px;color:var(--orange)}
+  .brand-word{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.05em;font-size:12.5px;color:#eef2f8}
+  .brand-word span{color:var(--orange)}
+  .marker{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-soft);
+          font-weight:700;margin-bottom:14px;position:relative;z-index:2;line-height:1.5}
+  h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(30px,6.4vw,46px);
+     line-height:1.05;color:#fff;position:relative;z-index:2}
+  .sub{margin-top:15px;font-size:14.5px;line-height:1.55;color:#c3cee0;position:relative;z-index:2}
+  .byline{margin-top:20px;position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.16);padding-top:15px}
+  .byline b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:5px}
+  .byline p{font-size:12.4px;line-height:1.55;color:#aeb9cc}
+
+  .scope{background:var(--orange-tint);border-left:5px solid var(--orange);padding:20px clamp(16px,4vw,48px)}
+  .scope b{display:block;font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:#a35d12;margin-bottom:8px}
+  .scope p{font-size:13.4px;line-height:1.6;color:#5c4a2c;text-align:justify;hyphens:auto;margin-bottom:9px}
+  .scope p:last-child{margin-bottom:0}
+  .edn{background:#E7EDF4;border-left-color:var(--navy)}
+  .edn b{color:var(--navy)}
+  .edn p{color:#2b3d52}
+
+  main{padding:30px clamp(16px,4vw,48px) 14px}
+  section{margin-bottom:32px}
+  .sec-head{display:flex;align-items:baseline;gap:11px;margin-bottom:11px}
+  .sec-num{font-family:'Playfair Display',serif;font-weight:800;font-size:15px;color:var(--orange);flex:none}
+  h2{font-family:'Playfair Display',serif;font-weight:700;font-size:21px;line-height:1.18;color:var(--navy-2)}
+  p{font-size:13.6px;line-height:1.64;color:var(--ink-soft);margin-bottom:10px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  p strong{color:var(--ink);font-weight:600}
+  h3{font-family:'Playfair Display',serif;font-size:15.5px;color:var(--navy);font-weight:700;margin:16px 0 6px}
+
+  .abst{background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:26px}
+  .abst b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  .abst p{margin-bottom:0;font-size:13.2px}
+
+  .props{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+  .prop{padding:11px 14px;background:#f6f7f9;border:1px solid var(--line);border-radius:6px}
+  .prop .top{display:flex;gap:12px;align-items:flex-start}
+  .prop .tag{font-family:'Playfair Display',serif;font-weight:800;font-size:13px;color:var(--orange);
+             min-width:26px;line-height:1.4;flex:none}
+  .prop .t{font-size:12.6px;line-height:1.52;color:var(--ink-soft)}
+  .prop .fals{margin-top:6px;margin-left:38px;font-size:11.3px;line-height:1.5;color:#7a828c;font-style:italic}
+
+  .two{display:flex;gap:11px;flex-wrap:wrap;margin:14px 0 4px}
+  .two .col{flex:1;min-width:210px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .two .col .hd{padding:10px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#fff}
+  .two .a .hd{background:var(--navy-2)}
+  .two .b .hd{background:#8c3a12}
+  .two .col .bd{padding:12px 14px;background:#fafbfc}
+  .two .col .bd p{margin-bottom:0;font-size:12.9px}
+
+  .pull{border-left:4px solid var(--navy-3);background:#f6f7f9;border-radius:0 6px 6px 0;
+        padding:15px 18px;margin:14px 0}
+  .pull p{margin-bottom:0;font-size:14.2px;color:var(--navy-2);font-weight:600;text-align:left}
+
+  .desenhos{display:flex;flex-direction:column;gap:9px;margin:12px 0 4px}
+  .desenho{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .desenho .hd{background:var(--navy);color:#fff;padding:10px 15px;font-size:13px;font-weight:600}
+  .desenho .bd{padding:12px 15px;background:#fafbfc}
+  .desenho .bd p{margin-bottom:0;font-size:12.7px}
+
+  .stat{background:var(--navy);border-radius:8px;padding:20px 22px;margin:12px 0 4px;display:flex;gap:22px;flex-wrap:wrap}
+  .stat .item{flex:1;min-width:140px}
+  .stat .big{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:var(--orange-soft);line-height:1.2}
+  .stat .lbl{font-size:11.2px;line-height:1.42;color:#c3cee0;margin-top:6px}
+  .stat .lbl b{color:#fff;font-weight:600}
+
+  .rows{display:flex;flex-direction:column;gap:9px;margin:12px 0 4px}
+  .row{display:flex;gap:13px;align-items:flex-start;padding:13px 15px;background:#f6f7f9;
+       border:1px solid var(--line);border-radius:6px}
+  .row .n{font-family:'Playfair Display',serif;font-weight:800;font-size:15px;color:var(--orange);min-width:20px;line-height:1.25;flex:none}
+  .row .t{font-size:13px;line-height:1.55;color:var(--ink-soft)}
+
+  .posic{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+  .pos{padding:11px 14px;background:#f6f7f9;border:1px solid var(--line);border-radius:6px}
+  .pos .who{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .pos p{margin-bottom:0;font-size:12.5px}
+
+  .falsif{background:#f6f7f9;border:1px solid var(--line);border-left:4px solid var(--navy-3);
+          border-radius:6px;padding:16px 18px;margin-top:12px}
+  .falsif b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-2);margin-bottom:7px}
+  .falsif p{margin-bottom:9px;font-size:13px}
+  .falsif p:last-child{margin-bottom:0}
+
+  .hist{background:var(--navy);border-radius:8px;padding:20px 22px;margin-top:14px}
+  .hist b.h{display:block;font-size:10.3px;letter-spacing:.17em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:11px}
+  .hist .step{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+  .hist .step:last-child{margin-bottom:0}
+  .hist .step .v{font-family:'Playfair Display',serif;font-weight:800;font-size:12px;color:var(--orange-soft);
+                 min-width:32px;flex:none}
+  .hist .step p{margin:0;font-size:12.2px;line-height:1.5;color:#c3cee0;text-align:left}
+
+  .gloss{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+  .gloss b.h{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:9px}
+  .gloss p{font-size:12.4px;line-height:1.55;color:#5c6873;margin-bottom:7px;text-align:left}
+  .gloss p b{color:var(--navy);font-weight:700}
+
+  .srcs{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+  .srcs b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  .srcs p{font-size:11.6px;line-height:1.55;color:#6c757f;text-align:left;margin-bottom:6px}
+
+  footer{background:var(--navy);color:#fff;padding:28px clamp(16px,4vw,48px) 32px;margin-top:22px}
+  .fquote{border-left:4px solid var(--orange);padding-left:17px;margin-bottom:22px}
+  .fquote p{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;line-height:1.45;
+            color:#f0f5fa;margin:0;text-align:left}
+  .fauth b{display:block;font-size:13.5px;color:#fff;font-weight:600;margin-bottom:4px}
+  .fauth p{font-size:12.2px;line-height:1.55;color:#aeb9cc;margin-bottom:15px;text-align:left}
+  .fnote{font-size:11.3px;line-height:1.55;color:#7f93a6;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+  .kw{font-size:12.4px;color:#6c757f;margin:-14px 0 26px;text-align:left}
+  .kw b{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-right:6px}
+  .tls{margin:10px 0 8px;border-left:2px solid var(--line);padding-left:14px}
+  .tl{position:relative;margin-bottom:12px}
+  .tl::before{content:"";position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+  .tl .d{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--navy);margin-bottom:2px}
+  .tl p{margin-bottom:0;font-size:13.2px}
+  .tlnote{font-size:12.6px;color:var(--navy-2);font-weight:600;margin:4px 0 14px}
+  blockquote{border-left:4px solid var(--orange);background:var(--orange-tint);border-radius:0 6px 6px 0;padding:14px 16px;margin:10px 0 12px}
+  blockquote p{margin:0;font-size:13.4px;color:#5c4a2c;font-style:italic}
+  ul.lst{list-style:none;margin:8px 0 10px}
+  ul.lst li{position:relative;padding-left:16px;font-size:13.4px;line-height:1.6;color:var(--ink-soft);margin-bottom:8px;text-align:justify;hyphens:auto}
+  ul.lst li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+  ul.lst li strong{color:var(--ink);font-weight:600}
+  .pos .row2{font-size:12.3px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
+  .pos .row2 span{font-size:10.3px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-right:5px}
+  .gloss .gh{font-size:11.5px;font-weight:700;color:var(--navy-2);margin:10px 0 5px}
+  .srcs ul{list-style:none}
+  .srcs li{font-size:11.6px;line-height:1.5;color:#6c757f;margin-bottom:7px;overflow-wrap:anywhere}
+  .srcs a{color:var(--navy-3);text-decoration:underline;text-decoration-color:rgba(51,80,126,.35)}
+  .gaps{display:flex;flex-direction:column;gap:9px;margin:12px 0 6px}
+  .gap{background:var(--navy);border-radius:8px;padding:14px 16px}
+  .gap .big{font-family:'Playfair Display',serif;font-weight:800;font-size:21px;color:var(--orange-soft);line-height:1.2}
+  .gap .lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:4px 0 6px}
+  .gap p{margin:0;font-size:12.8px;color:#c3cee0;text-align:left}
+  .more{font-size:12px;color:#7a828c;font-style:italic;text-align:left;margin-top:6px}
+  .freq{font-size:12.4px;line-height:1.5;color:var(--orange-soft);font-weight:600;border-left:3px solid var(--orange);padding:2px 0 2px 11px;margin:0 0 16px}
+  h1{font-size:clamp(25px,5.6vw,40px);line-height:1.1}
+  .ask{background:var(--orange-tint);border-left:5px solid var(--orange);padding:18px clamp(16px,4vw,48px)}
+  .ask b{display:block;font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:#a35d12;margin-bottom:8px}
+  .ask p{font-family:'Playfair Display',serif;font-style:italic;font-size:16.5px;line-height:1.45;color:#5c4a2c;margin:0;text-align:left}
+  .gens{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .gen{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:7px;padding:11px 14px;background:#fafbfc}
+  .gen .g{font-family:'Playfair Display',serif;font-weight:800;font-size:20px;color:var(--orange);line-height:1;min-width:28px}
+  .gen.hot{background:var(--navy)}
+  .gen.hot .t,.gen.hot .t b{color:#fff}
+  .gen .t{font-size:12.8px;line-height:1.5;color:var(--ink-soft)}
+  .gen .t b{display:block;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  .qcs{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .qc{border:1px solid var(--line);border-radius:7px;padding:11px 14px;background:#f6f7f9}
+  .qc .qn{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--navy);margin-bottom:3px;text-transform:uppercase}
+  .qc p{margin:0;font-size:12.8px}
+  .stat .lbl{font-size:11.6px}
+  .box2{border-radius:8px;padding:16px 18px;margin:12px 0;border:1px solid var(--line)}
+  .box2.yes{background:#f6f7f9;border-left:4px solid var(--navy-3)}
+  .box2.no{background:var(--orange-tint);border-left:4px solid var(--orange)}
+  .box2 b.h{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-2);margin-bottom:7px}
+  .box2.no b.h{color:#a35d12}
+  .box2 p{margin:0;font-size:13px}
+  .tcap{font-size:11.3px;line-height:1.5;color:#7a828c;font-style:italic;text-align:left;margin:6px 0 12px}
+  .refs2{font-size:11.4px;line-height:1.55;color:#6c757f;text-align:left}
+  .tls{margin:10px 0 8px;border-left:2px solid var(--line);padding-left:14px}
+  .tl{position:relative;margin-bottom:11px}
+  .tl::before{content:"";position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+  .tl .d{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--navy);margin-bottom:2px}
+  .tl p{margin-bottom:0;font-size:13px}
+  blockquote{border-left:4px solid var(--orange);background:var(--orange-tint);border-radius:0 6px 6px 0;padding:12px 15px;margin:10px 0 12px}
+  blockquote p{margin:0;font-size:13.3px;color:#5c4a2c;font-style:italic;text-align:left}
+  blockquote .bqs{display:block;font-size:11px;color:#8a6d45;margin-top:5px}
+  .acts{margin:12px 0 8px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .act{display:flex;gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:12.4px;line-height:1.45;color:var(--ink-soft)}
+  .act:first-child{border-top:none}
+  .act .an{font-weight:800;color:var(--orange);min-width:14px}
+  .act .am{display:block;font-size:11.4px;color:#7a828c;margin-top:2px}
+  .act.hot{background:var(--navy)}
+  .act.hot,.act.hot .am{color:#fff}
+  .act.hot .an{color:var(--orange-soft)}
+  .presc{background:var(--orange-tint);border:1px solid #f0d6b8;border-left:5px solid var(--orange);border-radius:0 8px 8px 0;padding:16px 18px;margin:12px 0}
+  .presc b.h{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#a35d12;margin-bottom:7px}
+  .presc p{color:#5c4a2c;font-size:13.2px;margin-bottom:8px}
+  .presc p:last-child{margin-bottom:0}
+  .dl{background:var(--navy);border-radius:10px;padding:18px 20px;margin:24px 0 6px}
+  .dl .tagl{display:block;font-size:10.3px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:8px}
+  .dl p{color:#c3cee0;font-size:12.8px;margin-bottom:12px;text-align:left}
+  .dl p b{color:#fff}
+  .dl a.btn{display:block;text-align:center;background:var(--orange);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;padding:13px 16px;border-radius:8px}
+  .dl .ver{font-size:11.2px;color:#93a8bb;margin:10px 0 0}
+  .figs{display:flex;gap:10px;margin:12px 0 6px}
+  .figs figure{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f6f7f9}
+  .figs img{display:block;width:100%;height:auto}
+  .figs figcaption{font-size:11px;line-height:1.4;color:#5c6873;padding:6px 8px 8px;text-align:left}
+  .figcap{font-size:11.3px;line-height:1.5;color:#7a828c;font-style:italic;text-align:left;margin:4px 0 14px}
+  .terms{margin:10px 0 8px}
+  .term{border-left:3px solid var(--orange);padding:4px 0 4px 12px;margin-bottom:10px}
+  .term b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:2px}
+  .term p{margin:0;font-size:13px}
+  .freq{font-size:12.4px;line-height:1.5;color:var(--orange-soft);font-weight:600;border-left:3px solid var(--orange);padding:2px 0 2px 11px;margin:0 0 16px}
+  .epi{margin:4px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+  .epi p{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;line-height:1.45;color:#fff}
+  .epi span{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-soft)}
+  .pv{margin-top:5px;font-size:11.6px;line-height:1.45;color:#7a828c;font-style:italic}
+  .seq{margin:10px 0 12px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .seq .s{padding:10px 14px;border-top:1px solid var(--line);background:#fafbfc}
+  .seq .s:first-child{border-top:none}
+  .seq .s b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
+  .seq .s p{margin:0;font-size:12.8px}
+  .eixo{font-family:'Playfair Display',serif;font-size:16px;line-height:1.45;color:var(--navy);font-weight:700;margin:4px 0 12px;text-align:left}
+  .bars{border:1px solid var(--line);border-radius:8px;background:#fafbfc;padding:12px 12px 10px;margin:12px 0 4px}
+  .bh{font-size:11px;color:#7a828c;margin-bottom:8px;text-align:center}
+  .br{margin-bottom:9px}
+  .bn{font-size:12px;font-weight:600;color:var(--ink);line-height:1.25;text-align:left;margin-bottom:3px}
+  .bn i{font-style:normal;font-weight:400;font-size:10.6px;color:#7a828c;margin-left:6px}
+  .bt{display:flex;min-width:0}
+  .bt .bng,.bt .bps{flex:1;display:flex;align-items:center;min-height:22px;gap:4px}
+  .bt .bng{justify-content:flex-end;border-right:1.5px solid #8a8a86}
+  .bt .bps{justify-content:flex-start}
+  .b{height:16px;border-radius:3px}
+  .b.buy{background:#C55A11}
+  .b.sell{background:#2F63B0}
+  .v{font-size:11.6px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .blg{display:flex;justify-content:space-between;font-size:10.6px;margin:6px 0 0}
+  .blg .ls{color:#2F63B0}.blg .lb{color:#C55A11}
+  .two .dist .hd{background:#8c3a12}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><div class="brand-mark">G</div>
+<div class="brand-word">GOF · <span>ARTIGO</span> · ANALÍTICO</div>
+</div>
+    <div class="marker">Artigo analítico de base documental · Infraestrutura financeira e regulação · Versão 8 · 28 de novembro de 2026</div>
+    <h1>O rendimento<br>sem endereço</h1>
+    <p class="sub">Open BRL: a arquitetura anunciada, as variáveis distributivas não documentadas e a ausência de decisão estatal pública até 28 de novembro de 2026.</p>
+    <div class="byline">
+      <b>Por Giuliano Tomazelli</b>
+      <p>Graduado em Ciências Econômicas pela Unochapecó, com especialização em Políticas Públicas. Pesquisador independente e analista de mercado. Chapecó, 28 de novembro de 2026.</p>
+    </div>
+  </header>
+  <div class="scope">
+    <b>Escopo</b>
+    <p>Não se afirma que a B3, o Banco B3 ou as instituições participantes se apropriarão do rendimento das reservas, nem que haja abuso de posição, favorecimento, coordenação de preços ou omissão dos reguladores. Não há documento que sustente nenhuma dessas afirmações.</p>
+    <p>A tese é mais restrita: a arquitetura foi fixada por agentes privados antes de qualquer decisão estatal pública, e as variáveis que decidem quem ganha não estão em documento público. A peça não prescreve.</p>
+  </div>
+  <div class="scope edn">
+    <b>Data de corte</b>
+    <p>Todas as afirmações têm data de corte em 28 de novembro de 2026, um dia após o anúncio; nada posterior foi incorporado. Quase tudo o que se sabe sobre a arquitetura vem de um único dia de anúncio e entrevistas, que conta como uma origem, não como várias. Pontos marcados [A CONFERIR] aguardam conferência em fonte primária.</p>
+  </div>
+  <main>
+    <div class="abst">
+      <b>Resumo</b>
+      <p>Em 27 de novembro de 2026, a B3 e seis grandes instituições financeiras anunciaram a Open BRL, uma stablecoin referenciada ao real, emitida pelo Banco B3 e lastreada principalmente em títulos públicos indexados à Selic. Das vinte perguntas operacionais necessárias para descrever o arranjo, nenhuma tem resposta em contrato, regulamento ou ato regulatório. O fluxo econômico de maior escala não é a economia de tarifas, pequenas nas infraestruturas públicas, mas o rendimento das reservas, cujo titular e destino não foram informados. A mesma variável decide a proteção do titular do token, o eventual exame da CVM, a necessidade de notificação ao CADE e a distribuição dos ganhos. Os instrumentos que obrigariam a sua divulgação existem, mas só se ativam sob condições que o modelo de acesso, ainda indefinido, pode não realizar.</p>
+    </div>
+<section>
+<div class="sec-head"><span class="sec-num">·</span><h2>Seis proposições, antes da evidência</h2>
+</div>
+<div class="props">
+<div class="prop"><div class="top"><span class="tag">P1</span><span class="t"><strong>Funções no mesmo grupo.</strong> Emissão, custódia das reservas e operação da rede estão no mesmo grupo econômico, sem segregação contratual ou patrimonial documentada; a coordenação cabe, segundo o executivo, a um comitê com os seis parceiros, de poderes não divulgados.</span></div>
+<div class="fals">Cai com contrato ou política de reservas que mostre segregação patrimonial e governança independente do grupo.</div></div>
+<div class="prop"><div class="top"><span class="tag">P2</span><span class="t"><strong>O fluxo maior é o rendimento.</strong> O fluxo econômico de maior escala é o rendimento das reservas, e não a economia de tarifas das infraestruturas públicas de pagamento.</span></div>
+<div class="fals">Cai com tarifas ou custos substituídos maiores que o rendimento, em saldos plausíveis.</div></div>
+<div class="prop"><div class="top"><span class="tag">P3</span><span class="t"><strong>Distribuição sem documento.</strong> As variáveis que determinam a distribuição dos ganhos não estão em documento público na data de corte.</span></div>
+<div class="fals">Cai com a localização dos termos do token, da política de reservas, da regra de destinação do rendimento ou do regimento do comitê.</div></div>
+<div class="prop"><div class="top"><span class="tag">P4</span><span class="t"><strong>O regime depende de quem usa.</strong> A mesma arquitetura recebe molduras jurídicas distintas se o uso for restrito a instituições ou se o token for ofertado a clientes.</span></div>
+<div class="fals">Cai com ato de enquadramento do Banco Central ou documento que defina o modelo de acesso.</div></div>
+<div class="prop"><div class="top"><span class="tag">P5</span><span class="t"><strong>Custo menor não é preço menor.</strong> No precedente do Pix, o repasse ao cliente ocorreu onde houve imposição regulatória e concorrência.</span></div>
+<div class="fals">Cai com evidência de repasse espontâneo relevante, no precedente ou na Open BRL.</div></div>
+<div class="prop"><div class="top"><span class="tag">P6</span><span class="t"><strong>Decisões privadas.</strong> Até a data de corte, nenhuma decisão estatal pública específica sobre o arranjo foi localizada.</span></div>
+<div class="fals">Cai com ato público do Banco Central, da CVM ou do CADE sobre a Open BRL anterior a 28/11/2026.</div></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">I</span><h2>O que existe, e quem já decidiu</h2>
+</div>
+<div class="stat"><div class="item"><div class="big">7</div>
+<div class="lbl"><b>agentes privados</b> no anúncio de 27/11/2026: a B3 e seis instituições financeiras</div>
+</div>
+<div class="item"><div class="big">0</div>
+<div class="lbl"><b>atos estatais públicos</b> específicos sobre a Open BRL localizados até 28/11/2026</div>
+</div>
+<div class="item"><div class="big">1 dia</div>
+<div class="lbl"><b>de anúncio e entrevistas</b>: a origem de quase tudo o que se sabe sobre a arquitetura</div>
+</div>
+</div>
+<p>Pelo comunicado, a B3 responde pela operação tecnológica, o Banco B3, sua subsidiária integral, pela emissão, e os demais pelas integrações e casos de uso. As entrevistas do executivo da B3 acrescentam o lastro, a custódia e um comitê gestor com poder sobre regras e preços. Nenhuma delas foi objeto de ato público de órgão do Estado que a confirmasse, condicionasse ou recusasse.</p>
+<p>A ausência de manifestação foi classificada órgão a órgão, e nenhum pode ser dito omisso: a operação não começou, o dever de notificar um eventual contrato associativo é das partes e a supervisão opera em boa parte sob sigilo. <strong>Não se demonstra omissão: o que se constata é ausência de registro.</strong></p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">II</span><h2>O que já está decidido</h2>
+</div>
+<div class="acts">
+<div class="act"><span class="an">·</span><span><strong>Emissão:</strong> Banco B3<span class="am">Comunicado institucional</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Operação tecnológica:</strong> B3<span class="am">Comunicado institucional</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Lastro:</strong> títulos públicos indexados à Selic, com parcela em caixa<span class="am">Declaração do executivo, reproduzida</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Custódia:</strong> títulos custodiados na B3<span class="am">Declaração do executivo, reproduzida</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Comitê gestor:</strong> governança, regras de funcionamento, tecnologia e precificação<span class="am">Declaração do executivo, reproduzida</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Início:</strong> primeiro trimestre de 2027<span class="am">Declaração do executivo, reproduzida</span></span></div>
+</div>
+<p class="tcap">Recorte do quadro de treze linhas do artigo. Só as três primeiras têm suporte documental, e nenhuma linha se apoia em contrato, regulamento ou ato regulatório.</p>
+<p>Há uma decisão que o anúncio toma sem anunciá-la. Um token resgatável ao par, lastreado em títulos que rendem a Selic, gera por construção um rendimento sobre todo o saldo em circulação. A existência desse fluxo está decidida no momento em que se decide o lastro. O seu destino não está.</p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">III</span><h2>O que fica em aberto</h2>
+</div>
+<div class="rows">
+<div class="row"><span class="n">1</span><span class="t"><strong>Quem é o titular das reservas.</strong> Custódia não é titularidade. Não foi localizada norma que imponha patrimônio separado às reservas de um emissor de stablecoin.</span></div>
+<div class="row"><span class="n">2</span><span class="t"><strong>Para onde vai o rendimento.</strong> Nenhuma fonte informa quem o recebe, nem se o titular do token é remunerado.</span></div>
+<div class="row"><span class="n">3</span><span class="t"><strong>Quanto custa usar a rede.</strong> O comitê definirá a precificação; não há tabela, critério nem regra de reajuste.</span></div>
+<div class="row"><span class="n">4</span><span class="t"><strong>Quem decide sobre acesso.</strong> Terceiros poderão apresentar casos de uso, que o grupo avaliará: admissão sujeita a avaliação, não critério objetivo publicado.</span></div>
+<div class="row"><span class="n">5</span><span class="t"><strong>O que o token é, juridicamente.</strong> Ativo virtual ou moeda eletrônica; sistema de liquidação ou arranjo de pagamento: depende de o token circular só entre instituições ou chegar a clientes.</span></div>
+<div class="row"><span class="n">6</span><span class="t"><strong>Se o arranjo passa pelo CADE.</strong> O requisito decisivo do contrato associativo é a repartição de resultados — que depende, de novo, do destino do rendimento.</span></div>
+</div>
+<div class="pull"><p>A variável é uma só: quem detém as reservas e para onde vai o seu rendimento. É ela que o anúncio não tornou pública.</p></div>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">IV</span><h2>A lacuna, medida</h2>
+</div>
+<div class="gaps">
+<div class="gap"><div class="big">0 de 20</div><div class="lbl">Perguntas com resposta em instrumento que obrigue</div><p>Das vinte perguntas operacionais mínimas, duas têm resposta no comunicado, oito só em declaração de executivo ou imprensa e dez em nenhuma fonte localizada.</p></div>
+</div>
+<div class="stat"><div class="item"><div class="big">R$ 137,5 mi</div>
+<div class="lbl"><b>por ano, a cada R$ 1 bilhão</b> de saldo médio aplicado em LFT, com a Selic de 13,75% [cálculo]</div>
+</div>
+<div class="item"><div class="big">≈ R$ 56 mi</div>
+<div class="lbl"><b>tarifas do SPI em 2024</b>, ordem de grandeza sobre mais de 56 bilhões de transações [cálculo]</div>
+</div>
+<div class="item"><div class="big">R$ 24,1–252,7 mi</div>
+<div class="lbl"><b>tarifas do STR em 2025</b>, cenário sobre tabela de 2019 [A CONFERIR]</div>
+</div>
+</div>
+<p class="tcap">Ordens de grandeza, não previsão: o saldo que a Open BRL terá não é conhecido.</p>
+<div class="two">
+<div class="col a"><div class="hd">Conta de eficiência</div><div class="bd"><p>O que o sistema economiza: custo das atividades efetivamente substituídas, menos o de operar e integrar a rede. Nenhum dos valores é público.</p></div></div>
+<div class="col dist"><div class="hd">Conta de distribuição</div><div class="bd"><p>Quem fica com o quê: o rendimento vai ao titular do token, aos participantes ou a quem detém as reservas. A LFT renderia de qualquer forma; o arranjo decide o destino.</p></div></div>
+</div>
+<p>A primeira conta pode ser pequena ou nula, e a segunda, ainda assim, grande. Se o token não remunerar o titular — o que não foi informado —, a Open BRL recria, sobre todo o saldo em circulação, um ganho da mesma natureza do float bancário da alta inflação [A CONFERIR].</p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">V</span><h2>Quatro implicações</h2>
+</div>
+<div class="rows">
+<div class="row"><span class="n">1</span><span class="t"><strong>Distributiva.</strong> Se parte do rendimento for aos participantes, a regra de rateio decide se a Open BRL fica mais barata para quem a fundou do que para quem aderir depois.</span></div>
+<div class="row"><span class="n">2</span><span class="t"><strong>Concorrencial.</strong> Acesso e preço passam por um grupo cuja posição dominante em registro e depósito foi apontada pela Superintendência-Geral do CADE, em processo ainda não julgado. Não há evidência de conduta anticompetitiva no arranjo.</span></div>
+<div class="row"><span class="n">3</span><span class="t"><strong>Regulatória.</strong> Os deveres de divulgação existem, mas cada um se ativa sob uma condição: oferta a clientes, arranjo de pagamento, notificação ao CADE, remuneração ou participação do titular. No uso restrito a instituições, nenhuma se realiza necessariamente.</span></div>
+<div class="row"><span class="n">4</span><span class="t"><strong>Repasse ao cliente.</strong> No Pix, a transmissão foi normativa e concorrencial, não espontânea. A Open BRL atua primeiro no segmento institucional.</span></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">VI</span><h2>As posições em disputa</h2>
+</div>
+<div class="posic">
+<div class="pos"><div class="who">B3 e Banco B3</div>
+<div class="row2"><span>Pede</span>Um instrumento de liquidação para a sua tokenização, aceitação como garantia pelo Banco Central e adesão do mercado</div>
+<div class="row2"><span>Teme</span>Fragmentação em tokens de cada banco que não interoperem</div></div>
+<div class="pos"><div class="who">Banco Central</div>
+<div class="row2"><span>Pede</span>Tratar a stablecoin em real como moeda eletrônica (outro contexto) [A CONFERIR]</div>
+<div class="row2"><span>Teme</span>Que parcelas dos pagamentos e da liquidação fiquem fora do seu escopo</div></div>
+<div class="pos"><div class="who">Clientes finais</div>
+<div class="row2"><span>Pede</span>Não declarado</div>
+<div class="row2"><span>Teme</span>Não declarado — sem voz no acervo</div></div>
+</div>
+<p class="tcap">Três dos onze agentes do quadro do artigo.</p>
+<p>Nenhum agente com poder de decisão sobre o arranjo — participantes ou reguladores — declarou posição pública sobre o destino do rendimento das reservas até a data de corte.</p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">VII</span><h2>Limites</h2>
+</div>
+<div class="falsif"><b>O que não se afirma</b><ul class="lst">
+<li>Quem é o proprietário das reservas ou quem recebe o seu rendimento.</li>
+<li>Que o token remunere ou não o titular.</li>
+<li>Que havia dever de notificar o CADE.</li>
+<li>Que haja omissão regulatória, coordenação de preços, abuso de posição dominante, favorecimento ou exclusividade.</li>
+</ul></div>
+<h3>Onde o texto é mais frágil</h3>
+<p>Toda a descrição da arquitetura vem de um único evento informacional. Se os contratos e a política de reservas mostrarem segregação patrimonial, governança independente do grupo e regra pública de destinação do rendimento, P1 e P3 caem, e o artigo passa a ser o registro de um intervalo, não a descrição de uma estrutura. A data de corte no título é a defesa.</p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">VIII</span><h2>Conclusão</h2>
+</div>
+<p class="eixo">Arquitetura fixada antes da base pública. Variável distributiva não divulgada. Nenhuma garantia de que venha a ser.</p>
+<p>A pergunta com que a Open BRL foi recebida — se vai reduzir custos e tarifas — é legítima, mas secundária. A que o artigo propõe é outra: quem decidiu para onde vai o rendimento das reservas, e em que documento essa decisão pode ser verificada. Até 28 de novembro de 2026, a decisão, se tomada, não está em documento público. Não se pode concluir que alguém se apropriará do rendimento, que haverá abuso ou que os reguladores falharam.</p>
+<div class="gloss"><b class="h">Glossário</b>
+<p><b>Stablecoin</b> — ativo virtual lastreado em ativos de reserva, criado para manter valor vinculado a uma moeda fiduciária (Res. BCB 520, art. 2º, II).</p>
+<p><b>LFT</b> — Letra Financeira do Tesouro, título público federal indexado à Selic.</p>
+<p><b>STR</b> — Sistema de Transferência de Reservas, operado pelo Banco Central, de liquidação bruta em tempo real entre instituições.</p>
+<p><b>SPI</b> — Sistema de Pagamentos Instantâneos, que liquida os Pix entre instituições diferentes.</p>
+<p><b>Arranjo de pagamento</b> — regras que disciplinam um serviço de pagamento ao público, aceito por mais de um recebedor, mediante acesso direto pelos usuários finais (Lei 12.865, art. 6º, I).</p>
+<p><b>Contrato associativo</b> — contrato de dois anos ou mais, com empreendimento comum e compartilhamento de riscos e resultados entre partes concorrentes (Res. CADE 17/2016, art. 2º).</p>
+<p><b>Float</b> — ganho obtido com recursos de terceiros mantidos sem remuneração enquanto aplicados por quem os detém.</p>
+</div>
+<div class="srcs"><b>Fontes principais</b><p class="refs2">Primeiro nível: Leis 6.385/1976, 10.214/2001, 12.529/2011, 12.865/2013 e 14.478/2022; Resoluções BCB 520/2025 e 589/2026; Resolução CADE 17/2016; Resolução CVM 249/2026; Voto 51/2025–BCB; relatórios anuais do STR (2025) e do SPI (2024 e 2025); Comunicado do Copom de 04/11/2026; notícias oficiais do CADE de maio e junho de 2026. Segundo nível: comunicado da B3 de 27/11/2026; páginas institucionais do Banco B3. Terceiro nível: reproduções das entrevistas do executivo da B3 e cobertura de imprensa de 27 e 28/11/2026. Fontes consultadas entre 27 e 28 de novembro de 2026.</p>
+<p class="more">A lista integral de fontes, com os endereços, está no artigo completo.</p>
+</div>
+<div class="dl"><span class="tagl">Artigo completo · PDF</span><p><b>Este card é um resumo.</b> O artigo completo, com a letra das normas, o quadro do silêncio dos órgãos, as vinte perguntas, a tabela de escala, o quadro das posições, as condições de refutação, o registro de correções, o glossário e a lista integral de fontes, abre em outra página, de onde pode ser baixado.</p>
+<a class="btn" href="https://gof8008.github.io/artigos/o-rendimento-sem-endereco-v8.pdf" target="_blank" rel="noopener">Baixar o artigo completo (PDF) &rarr;</a><p class="ver">Versão 8 · 28 de novembro de 2026 · 24 páginas.</p>
+</div>
+</section>  </main>
+  <footer>
+    <div class="fquote"><p>“Até lá, o rendimento existe, e não tem endereço público.”</p>
+</div>
+    <div class="fauth">
+      <b>Giuliano Tomazelli</b>
+      <p>Graduado em Ciências Econômicas pela Unochapecó, com especialização em Políticas Públicas. Pesquisador independente e analista de mercado.</p>
+    </div>
+    <div class="fnote">Versão 8 — 28 de novembro de 2026. Fontes consultadas entre 27 e 28 de novembro de 2026. Data de corte: 28 de novembro de 2026.</div>
+  </footer>
+</div>
+</body>
+</html>
