@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O exame que pode chegar tarde — Alerta regulatório | Giuliano Tomazelli</title>
+<meta name="description" content="Alerta regulatório de Giuliano Tomazelli: se uma lei sobre stablecoins for aprovada antes de qualquer exame do CADE, a formação de preços da Open BRL pode ficar fora do alcance da defesa da concorrência.">
+<meta name="author" content="Giuliano Tomazelli">
+<link rel="canonical" href="https://gof8008.github.io/artigos/alerta-open-brl-cade.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gestão de Opções Futuras">
+<meta property="og:title" content="O exame que pode chegar tarde">
+<meta property="og:description" content="A Open BRL terá um comitê com poder sobre preços, e um projeto de lei sobre stablecoins tramita na Câmara. A ordem dos fatos decide até onde o CADE pode examinar.">
+<meta property="og:url" content="https://gof8008.github.io/artigos/alerta-open-brl-cade.html">
+<meta property="og:image" content="https://gof8008.github.io/img/og-gof.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gestão de Opções Futuras — Lucidez no presente, soberania no futuro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O exame que pode chegar tarde">
+<meta name="twitter:description" content="A Open BRL terá um comitê com poder sobre preços, e um projeto de lei sobre stablecoins tramita na Câmara. A ordem dos fatos decide até onde o CADE pode examinar.">
+<meta name="twitter:image" content="https://gof8008.github.io/img/og-gof.png">
+<meta name="twitter:image:alt" content="Gestão de Opções Futuras — Lucidez no presente, soberania no futuro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15243f; --navy-2:#22375c; --navy-3:#33507e;
+    --orange:#e07a28; --orange-soft:#f0a25a; --orange-tint:#fbeede;
+    --ink:#202733; --ink-soft:#4a525f; --paper:#fff;
+    --line:#dde1e8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{overflow-x:hidden;max-width:100%}
+  body{background:#EDF0F3;font-family:'Source Sans 3',system-ui,sans-serif;
+       color:var(--ink);-webkit-font-smoothing:antialiased;
+       padding:16px 10px 240px}
+  .page{width:100%;max-width:760px;margin:0 auto;background:var(--paper);
+        border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(18,41,63,.15)}
+
+  header{background:var(--navy);color:#fff;padding:34px clamp(16px,4vw,48px) 30px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;
+                border-radius:50%;background:radial-gradient(circle at center,rgba(224,122,40,.22),transparent 68%)}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;z-index:2}
+  .brand-mark{width:34px;height:34px;border:2px solid var(--orange);border-radius:50%;
+              display:flex;align-items:center;justify-content:center;flex:none;
+              font-family:'Playfair Display',serif;font-weight:800;font-size:16px;color:var(--orange)}
+  .brand-word{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.05em;font-size:12.5px;color:#eef2f8}
+  .brand-word span{color:var(--orange)}
+  .marker{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-soft);
+          font-weight:700;margin-bottom:14px;position:relative;z-index:2;line-height:1.5}
+  h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(30px,6.4vw,46px);
+     line-height:1.05;color:#fff;position:relative;z-index:2}
+  .sub{margin-top:15px;font-size:14.5px;line-height:1.55;color:#c3cee0;position:relative;z-index:2}
+  .byline{margin-top:20px;position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.16);padding-top:15px}
+  .byline b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:5px}
+  .byline p{font-size:12.4px;line-height:1.55;color:#aeb9cc}
+
+  .scope{background:var(--orange-tint);border-left:5px solid var(--orange);padding:20px clamp(16px,4vw,48px)}
+  .scope b{display:block;font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:#a35d12;margin-bottom:8px}
+  .scope p{font-size:13.4px;line-height:1.6;color:#5c4a2c;text-align:justify;hyphens:auto;margin-bottom:9px}
+  .scope p:last-child{margin-bottom:0}
+  .edn{background:#E7EDF4;border-left-color:var(--navy)}
+  .edn b{color:var(--navy)}
+  .edn p{color:#2b3d52}
+
+  main{padding:30px clamp(16px,4vw,48px) 14px}
+  section{margin-bottom:32px}
+  .sec-head{display:flex;align-items:baseline;gap:11px;margin-bottom:11px}
+  .sec-num{font-family:'Playfair Display',serif;font-weight:800;font-size:15px;color:var(--orange);flex:none}
+  h2{font-family:'Playfair Display',serif;font-weight:700;font-size:21px;line-height:1.18;color:var(--navy-2)}
+  p{font-size:13.6px;line-height:1.64;color:var(--ink-soft);margin-bottom:10px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  p strong{color:var(--ink);font-weight:600}
+  h3{font-family:'Playfair Display',serif;font-size:15.5px;color:var(--navy);font-weight:700;margin:16px 0 6px}
+
+  .abst{background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:26px}
+  .abst b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  .abst p{margin-bottom:0;font-size:13.2px}
+
+  .props{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+  .prop{padding:11px 14px;background:#f6f7f9;border:1px solid var(--line);border-radius:6px}
+  .prop .top{display:flex;gap:12px;align-items:flex-start}
+  .prop .tag{font-family:'Playfair Display',serif;font-weight:800;font-size:13px;color:var(--orange);
+             min-width:26px;line-height:1.4;flex:none}
+  .prop .t{font-size:12.6px;line-height:1.52;color:var(--ink-soft)}
+  .prop .fals{margin-top:6px;margin-left:38px;font-size:11.3px;line-height:1.5;color:#7a828c;font-style:italic}
+
+  .two{display:flex;gap:11px;flex-wrap:wrap;margin:14px 0 4px}
+  .two .col{flex:1;min-width:210px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .two .col .hd{padding:10px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#fff}
+  .two .a .hd{background:var(--navy-2)}
+  .two .b .hd{background:#8c3a12}
+  .two .col .bd{padding:12px 14px;background:#fafbfc}
+  .two .col .bd p{margin-bottom:0;font-size:12.9px}
+
+  .pull{border-left:4px solid var(--navy-3);background:#f6f7f9;border-radius:0 6px 6px 0;
+        padding:15px 18px;margin:14px 0}
+  .pull p{margin-bottom:0;font-size:14.2px;color:var(--navy-2);font-weight:600;text-align:left}
+
+  .desenhos{display:flex;flex-direction:column;gap:9px;margin:12px 0 4px}
+  .desenho{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .desenho .hd{background:var(--navy);color:#fff;padding:10px 15px;font-size:13px;font-weight:600}
+  .desenho .bd{padding:12px 15px;background:#fafbfc}
+  .desenho .bd p{margin-bottom:0;font-size:12.7px}
+
+  .stat{background:var(--navy);border-radius:8px;padding:20px 22px;margin:12px 0 4px;display:flex;gap:22px;flex-wrap:wrap}
+  .stat .item{flex:1;min-width:140px}
+  .stat .big{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:var(--orange-soft);line-height:1.2}
+  .stat .lbl{font-size:11.2px;line-height:1.42;color:#c3cee0;margin-top:6px}
+  .stat .lbl b{color:#fff;font-weight:600}
+
+  .rows{display:flex;flex-direction:column;gap:9px;margin:12px 0 4px}
+  .row{display:flex;gap:13px;align-items:flex-start;padding:13px 15px;background:#f6f7f9;
+       border:1px solid var(--line);border-radius:6px}
+  .row .n{font-family:'Playfair Display',serif;font-weight:800;font-size:15px;color:var(--orange);min-width:20px;line-height:1.25;flex:none}
+  .row .t{font-size:13px;line-height:1.55;color:var(--ink-soft)}
+
+  .posic{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+  .pos{padding:11px 14px;background:#f6f7f9;border:1px solid var(--line);border-radius:6px}
+  .pos .who{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .pos p{margin-bottom:0;font-size:12.5px}
+
+  .falsif{background:#f6f7f9;border:1px solid var(--line);border-left:4px solid var(--navy-3);
+          border-radius:6px;padding:16px 18px;margin-top:12px}
+  .falsif b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-2);margin-bottom:7px}
+  .falsif p{margin-bottom:9px;font-size:13px}
+  .falsif p:last-child{margin-bottom:0}
+
+  .hist{background:var(--navy);border-radius:8px;padding:20px 22px;margin-top:14px}
+  .hist b.h{display:block;font-size:10.3px;letter-spacing:.17em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:11px}
+  .hist .step{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+  .hist .step:last-child{margin-bottom:0}
+  .hist .step .v{font-family:'Playfair Display',serif;font-weight:800;font-size:12px;color:var(--orange-soft);
+                 min-width:32px;flex:none}
+  .hist .step p{margin:0;font-size:12.2px;line-height:1.5;color:#c3cee0;text-align:left}
+
+  .gloss{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+  .gloss b.h{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:9px}
+  .gloss p{font-size:12.4px;line-height:1.55;color:#5c6873;margin-bottom:7px;text-align:left}
+  .gloss p b{color:var(--navy);font-weight:700}
+
+  .srcs{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+  .srcs b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  .srcs p{font-size:11.6px;line-height:1.55;color:#6c757f;text-align:left;margin-bottom:6px}
+
+  footer{background:var(--navy);color:#fff;padding:28px clamp(16px,4vw,48px) 32px;margin-top:22px}
+  .fquote{border-left:4px solid var(--orange);padding-left:17px;margin-bottom:22px}
+  .fquote p{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;line-height:1.45;
+            color:#f0f5fa;margin:0;text-align:left}
+  .fauth b{display:block;font-size:13.5px;color:#fff;font-weight:600;margin-bottom:4px}
+  .fauth p{font-size:12.2px;line-height:1.55;color:#aeb9cc;margin-bottom:15px;text-align:left}
+  .fnote{font-size:11.3px;line-height:1.55;color:#7f93a6;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+  .kw{font-size:12.4px;color:#6c757f;margin:-14px 0 26px;text-align:left}
+  .kw b{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-right:6px}
+  .tls{margin:10px 0 8px;border-left:2px solid var(--line);padding-left:14px}
+  .tl{position:relative;margin-bottom:12px}
+  .tl::before{content:"";position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+  .tl .d{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--navy);margin-bottom:2px}
+  .tl p{margin-bottom:0;font-size:13.2px}
+  .tlnote{font-size:12.6px;color:var(--navy-2);font-weight:600;margin:4px 0 14px}
+  blockquote{border-left:4px solid var(--orange);background:var(--orange-tint);border-radius:0 6px 6px 0;padding:14px 16px;margin:10px 0 12px}
+  blockquote p{margin:0;font-size:13.4px;color:#5c4a2c;font-style:italic}
+  ul.lst{list-style:none;margin:8px 0 10px}
+  ul.lst li{position:relative;padding-left:16px;font-size:13.4px;line-height:1.6;color:var(--ink-soft);margin-bottom:8px;text-align:justify;hyphens:auto}
+  ul.lst li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+  ul.lst li strong{color:var(--ink);font-weight:600}
+  .pos .row2{font-size:12.3px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
+  .pos .row2 span{font-size:10.3px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-right:5px}
+  .gloss .gh{font-size:11.5px;font-weight:700;color:var(--navy-2);margin:10px 0 5px}
+  .srcs ul{list-style:none}
+  .srcs li{font-size:11.6px;line-height:1.5;color:#6c757f;margin-bottom:7px;overflow-wrap:anywhere}
+  .srcs a{color:var(--navy-3);text-decoration:underline;text-decoration-color:rgba(51,80,126,.35)}
+  .gaps{display:flex;flex-direction:column;gap:9px;margin:12px 0 6px}
+  .gap{background:var(--navy);border-radius:8px;padding:14px 16px}
+  .gap .big{font-family:'Playfair Display',serif;font-weight:800;font-size:21px;color:var(--orange-soft);line-height:1.2}
+  .gap .lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:4px 0 6px}
+  .gap p{margin:0;font-size:12.8px;color:#c3cee0;text-align:left}
+  .more{font-size:12px;color:#7a828c;font-style:italic;text-align:left;margin-top:6px}
+  .freq{font-size:12.4px;line-height:1.5;color:var(--orange-soft);font-weight:600;border-left:3px solid var(--orange);padding:2px 0 2px 11px;margin:0 0 16px}
+  h1{font-size:clamp(25px,5.6vw,40px);line-height:1.1}
+  .ask{background:var(--orange-tint);border-left:5px solid var(--orange);padding:18px clamp(16px,4vw,48px)}
+  .ask b{display:block;font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:#a35d12;margin-bottom:8px}
+  .ask p{font-family:'Playfair Display',serif;font-style:italic;font-size:16.5px;line-height:1.45;color:#5c4a2c;margin:0;text-align:left}
+  .gens{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .gen{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:7px;padding:11px 14px;background:#fafbfc}
+  .gen .g{font-family:'Playfair Display',serif;font-weight:800;font-size:20px;color:var(--orange);line-height:1;min-width:28px}
+  .gen.hot{background:var(--navy)}
+  .gen.hot .t,.gen.hot .t b{color:#fff}
+  .gen .t{font-size:12.8px;line-height:1.5;color:var(--ink-soft)}
+  .gen .t b{display:block;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  .qcs{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .qc{border:1px solid var(--line);border-radius:7px;padding:11px 14px;background:#f6f7f9}
+  .qc .qn{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--navy);margin-bottom:3px;text-transform:uppercase}
+  .qc p{margin:0;font-size:12.8px}
+  .stat .lbl{font-size:11.6px}
+  .box2{border-radius:8px;padding:16px 18px;margin:12px 0;border:1px solid var(--line)}
+  .box2.yes{background:#f6f7f9;border-left:4px solid var(--navy-3)}
+  .box2.no{background:var(--orange-tint);border-left:4px solid var(--orange)}
+  .box2 b.h{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-2);margin-bottom:7px}
+  .box2.no b.h{color:#a35d12}
+  .box2 p{margin:0;font-size:13px}
+  .tcap{font-size:11.3px;line-height:1.5;color:#7a828c;font-style:italic;text-align:left;margin:6px 0 12px}
+  .refs2{font-size:11.4px;line-height:1.55;color:#6c757f;text-align:left}
+  .tls{margin:10px 0 8px;border-left:2px solid var(--line);padding-left:14px}
+  .tl{position:relative;margin-bottom:11px}
+  .tl::before{content:"";position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+  .tl .d{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--navy);margin-bottom:2px}
+  .tl p{margin-bottom:0;font-size:13px}
+  blockquote{border-left:4px solid var(--orange);background:var(--orange-tint);border-radius:0 6px 6px 0;padding:12px 15px;margin:10px 0 12px}
+  blockquote p{margin:0;font-size:13.3px;color:#5c4a2c;font-style:italic;text-align:left}
+  blockquote .bqs{display:block;font-size:11px;color:#8a6d45;margin-top:5px}
+  .acts{margin:12px 0 8px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .act{display:flex;gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:12.4px;line-height:1.45;color:var(--ink-soft)}
+  .act:first-child{border-top:none}
+  .act .an{font-weight:800;color:var(--orange);min-width:14px}
+  .act .am{display:block;font-size:11.4px;color:#7a828c;margin-top:2px}
+  .act.hot{background:var(--navy)}
+  .act.hot,.act.hot .am{color:#fff}
+  .act.hot .an{color:var(--orange-soft)}
+  .presc{background:var(--orange-tint);border:1px solid #f0d6b8;border-left:5px solid var(--orange);border-radius:0 8px 8px 0;padding:16px 18px;margin:12px 0}
+  .presc b.h{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#a35d12;margin-bottom:7px}
+  .presc p{color:#5c4a2c;font-size:13.2px;margin-bottom:8px}
+  .presc p:last-child{margin-bottom:0}
+  .dl{background:var(--navy);border-radius:10px;padding:18px 20px;margin:24px 0 6px}
+  .dl .tagl{display:block;font-size:10.3px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--orange-soft);margin-bottom:8px}
+  .dl p{color:#c3cee0;font-size:12.8px;margin-bottom:12px;text-align:left}
+  .dl p b{color:#fff}
+  .dl a.btn{display:block;text-align:center;background:var(--orange);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;padding:13px 16px;border-radius:8px}
+  .dl .ver{font-size:11.2px;color:#93a8bb;margin:10px 0 0}
+  .figs{display:flex;gap:10px;margin:12px 0 6px}
+  .figs figure{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f6f7f9}
+  .figs img{display:block;width:100%;height:auto}
+  .figs figcaption{font-size:11px;line-height:1.4;color:#5c6873;padding:6px 8px 8px;text-align:left}
+  .figcap{font-size:11.3px;line-height:1.5;color:#7a828c;font-style:italic;text-align:left;margin:4px 0 14px}
+  .terms{margin:10px 0 8px}
+  .term{border-left:3px solid var(--orange);padding:4px 0 4px 12px;margin-bottom:10px}
+  .term b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:2px}
+  .term p{margin:0;font-size:13px}
+  .freq{font-size:12.4px;line-height:1.5;color:var(--orange-soft);font-weight:600;border-left:3px solid var(--orange);padding:2px 0 2px 11px;margin:0 0 16px}
+  .epi{margin:4px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+  .epi p{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;line-height:1.45;color:#fff}
+  .epi span{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-soft)}
+  .pv{margin-top:5px;font-size:11.6px;line-height:1.45;color:#7a828c;font-style:italic}
+  .seq{margin:10px 0 12px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .seq .s{padding:10px 14px;border-top:1px solid var(--line);background:#fafbfc}
+  .seq .s:first-child{border-top:none}
+  .seq .s b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
+  .seq .s p{margin:0;font-size:12.8px}
+  .eixo{font-family:'Playfair Display',serif;font-size:16px;line-height:1.45;color:var(--navy);font-weight:700;margin:4px 0 12px;text-align:left}
+  .bars{border:1px solid var(--line);border-radius:8px;background:#fafbfc;padding:12px 12px 10px;margin:12px 0 4px}
+  .bh{font-size:11px;color:#7a828c;margin-bottom:8px;text-align:center}
+  .br{margin-bottom:9px}
+  .bn{font-size:12px;font-weight:600;color:var(--ink);line-height:1.25;text-align:left;margin-bottom:3px}
+  .bn i{font-style:normal;font-weight:400;font-size:10.6px;color:#7a828c;margin-left:6px}
+  .bt{display:flex;min-width:0}
+  .bt .bng,.bt .bps{flex:1;display:flex;align-items:center;min-height:22px;gap:4px}
+  .bt .bng{justify-content:flex-end;border-right:1.5px solid #8a8a86}
+  .bt .bps{justify-content:flex-start}
+  .b{height:16px;border-radius:3px}
+  .b.buy{background:#C55A11}
+  .b.sell{background:#2F63B0}
+  .v{font-size:11.6px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .blg{display:flex;justify-content:space-between;font-size:10.6px;margin:6px 0 0}
+  .blg .ls{color:#2F63B0}.blg .lb{color:#C55A11}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><div class="brand-mark">G</div>
+<div class="brand-word">GOF · <span>ALERTA</span> · REGULATÓRIO</div>
+</div>
+    <div class="marker">Alerta regulatório · Defesa da concorrência · Open BRL · 29 de novembro de 2026</div>
+    <h1>O exame que pode<br>chegar tarde</h1>
+    <p class="sub">Se uma lei sobre stablecoins for aprovada antes de qualquer exame do CADE, a formação de preços da Open BRL pode ficar fora do alcance da defesa da concorrência — que protege os bancos que ficam de fora —, e a proteção de quem vier a usar o token passará a depender do que essa mesma lei disser.</p>
+    <div class="byline">
+      <b>Por Giuliano Tomazelli</b>
+      <p>Graduado em Ciências Econômicas pela Unochapecó, com especialização em Políticas Públicas. Pesquisador independente e analista de mercado. Chapecó, 29 de novembro de 2026.</p>
+    </div>
+  </header>
+  <div class="scope">
+    <b>Escopo</b>
+    <p>Não se afirma que haja conduta anticompetitiva na Open BRL, nem intenção da B3, dos bancos ou do Banco Central de afastar o CADE, nem omissão de nenhum órgão. O arranjo não começou a operar.</p>
+    <p>O alerta é mais restrito: a lei atual dá ao CADE instrumentos para examinar o arranjo, e há dois caminhos documentados pelos quais uma lei nova pode reduzir esse alcance. A ordem dos acontecimentos importa.</p>
+  </div>
+  <div class="scope edn">
+    <b>De onde parte este alerta</b>
+    <p>Do artigo "O rendimento sem endereço" (28/11/2026). O artigo documentou que, até aquela data, nenhum ato público do Banco Central, da CVM ou do CADE sobre o arranjo foi localizado, e que o regimento e os poderes do comitê gestor não foram divulgados. Pontos marcados [A CONFERIR] aguardam conferência em fonte primária.</p>
+  </div>
+  <main>
+    <div class="abst">
+      <b>Resumo</b>
+      <p>Segundo o executivo da B3, a Open BRL terá um comitê gestor, formado com os seis parceiros, com poder sobre governança, regras, tecnologia e precificação da rede. A Lei 12.529/2011 alcança associações entre empresas e proíbe a combinação de preços entre concorrentes. Mas há dois precedentes que mostram como uma lei pode estreitar esse alcance: a competência do Banco Central sobre a concorrência entre instituições financeiras, reconhecida pelo STJ, e a imunidade de condutas definidas por regulação estatal. O PL 4.308/2024, sobre stablecoins, tramita na Câmara. Se ele, ou uma norma apoiada nele, chegar antes do exame do CADE, o exame pode já não ser possível na mesma extensão. O mesmo projeto fixará o padrão de proteção do usuário do token.</p>
+    </div>
+<section>
+<div class="sec-head"><span class="sec-num">I</span><h2>O que está anunciado</h2>
+</div>
+<div class="acts">
+<div class="act"><span class="an">·</span><span><strong>Participantes:</strong> B3 e seis instituições financeiras<span class="am">Comunicado institucional, 27/11/2026</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Comitê gestor:</strong> governança, regras de funcionamento, tecnologia e precificação<span class="am">Declaração do executivo da B3, reproduzida</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Acesso de terceiros:</strong> casos de uso avaliados pelo grupo, sem critério publicado<span class="am">Declaração do executivo da B3, reproduzida</span></span></div>
+<div class="act"><span class="an">·</span><span><strong>Início:</strong> primeiro trimestre de 2027<span class="am">Declaração do executivo da B3, reproduzida</span></span></div>
+</div>
+<p>Preço da rede definido por um comitê de participantes que também concorrem entre si é exatamente o tipo de desenho que a defesa da concorrência examina. Examinar não é condenar: o exame pode concluir que o desenho é necessário à rede e não restringe a concorrência.</p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">II</span><h2>O que a lei diz</h2>
+</div>
+<div class="rows">
+<div class="row"><span class="n">31</span><span class="t"><strong>Alcance.</strong> "Esta Lei aplica-se às pessoas físicas ou jurídicas de direito público ou privado, bem como a quaisquer associações de entidades ou pessoas, constituídas de fato ou de direito, […] mesmo que exerçam atividade sob regime de monopólio legal."</span></div>
+<div class="row"><span class="n">36</span><span class="t"><strong>Preço combinado.</strong> É infração "acordar, combinar, manipular ou ajustar com concorrente, sob qualquer forma: a) os preços de bens ou serviços ofertados individualmente" (§ 3º, I).</span></div>
+<div class="row"><span class="n">90</span><span class="t"><strong>Associação.</strong> Há ato de concentração quando "2 (duas) ou mais empresas celebram contrato associativo, consórcio ou joint venture" (IV).</span></div>
+<div class="row"><span class="n">88</span><span class="t"><strong>Prazo.</strong> Atos de notificação obrigatória "não podem ser consumados antes de apreciados" (§ 3º). Para os demais, "é facultado ao Cade, no prazo de 1 (um) ano a contar da respectiva data de consumação", requerer a submissão (§ 7º).</span></div>
+<div class="row"><span class="n">46</span><span class="t"><strong>Prescrição.</strong> A ação punitiva prescreve em 5 anos, contados da prática ou, se continuada, "do dia em que tiver cessada a prática do ilícito".</span></div>
+</div>
+<p class="tcap">Lei 12.529/2011, texto conferido na publicação oficial.</p>
+<p>Não se sabe se a Open BRL é de notificação obrigatória. Isso depende do faturamento das partes e, para o contrato associativo, de o arranjo repartir riscos e resultados entre concorrentes — e o destino do rendimento das reservas não foi divulgado.</p>
+<div class="stat"><div class="item"><div class="big">1 ano</div>
+<div class="lbl"><b>após a consumação</b>: prazo do CADE para chamar a exame uma associação fora da notificação obrigatória</div>
+</div>
+<div class="item"><div class="big">5 anos</div>
+<div class="lbl"><b>de prescrição</b> para punir conduta, contados do fim da prática</div>
+</div>
+<div class="item"><div class="big">1º tri 2027</div>
+<div class="lbl"><b>início previsto</b> da operação, segundo o executivo da B3</div>
+</div>
+</div>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">III</span><h2>Primeiro caminho: a lei muda quem examina</h2>
+</div>
+<p>A Lei 4.595/1964, art. 18, § 2º, diz que o Banco Central, "no exercício da fiscalização que lhe compete, regulará as condições de concorrência entre instituições financeiras, coibindo-lhes os abusos com a aplicação da pena (Vetado) nos termos desta lei".</p>
+<p>Com base nessa regra, o STJ decidiu (REsp 1.094.218/DF) que fusões e aquisições de instituições financeiras são de atribuição do Banco Central. A disputa foi acomodada por um memorando de entendimentos entre o Banco Central e o CADE, de 28/02/2018, que cobre atos de concentração e apuração de infrações, prevê que o CADE consulte o Banco Central antes de impor penalidade e prevê atuação conjunta dos dois perante o Poder Legislativo. O memorando não é lei e não tem cláusula de vigência.</p>
+<div class="pull"><p>Uma lei sobre stablecoins que dê ao Banco Central a regulação da concorrência no arranjo reabre essa disputa — desta vez com texto legal a favor de um dos lados.</p></div>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">IV</span><h2>Segundo caminho: a lei torna o preço imune</h2>
+</div>
+<p>O STJ já afastou a infração concorrencial quando a conduta segue regulação estatal com finalidade de política pública e sob supervisão do Estado. No caso das distribuidoras de GLP (REsp 1.390.875/RS), o preço tabelado pelos reguladores afastou a acusação de cartel.</p>
+<p>Se uma lei, ou norma do Banco Central apoiada nela, fixar o desenho em que um comitê de participantes define os preços da rede, sob supervisão do regulador, esse desenho passa a poder ser invocado como imune à Lei 12.529.</p>
+<p><strong>O limite.</strong> A barreira é alta: a imunidade exige que a regulação estabeleça a conduta como a única possível. Uma lei que só autorize a existência de um comitê não basta. E o art. 31 alcança até quem atua sob monopólio legal: regime previsto em lei, por si só, não exclui a defesa da concorrência.</p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">V</span><h2>O projeto que tramita</h2>
+</div>
+<p>O PL 4.308/2024, das stablecoins, recebeu substitutivo aprovado na Comissão de Ciência, Tecnologia e Inovação da Câmara em fevereiro de 2026 e foi debatido na Comissão de Desenvolvimento Econômico em 01/07/2026. Nessa audiência, o Banco Central pediu um marco que mantenha a sua competência regulatória sobre o tema.</p>
+<p>Não foi conferido se o texto em tramitação trata de concorrência, de preços ou da competência do CADE [A CONFERIR]. O alerta não afirma que o projeto contenha essas regras. Afirma que é por um texto como esse que os dois caminhos podem entrar — e que, antes de entrarem, o exame do CADE é possível na extensão da lei atual.</p>
+<p><strong>A mesma porta, para o usuário.</strong> O PL 4.308/2024 também traz um bloco de proteção do usuário, com mecanismos de atendimento para reclamações e disputas. A lei que pode estreitar o alcance do CADE é a mesma que fixará o que o titular do token pode exigir. O Código de Defesa do Consumidor continua aplicável às instituições financeiras (Súmula 297 do STJ) e só uma regra expressa o afastaria; o risco aqui é de conteúdo: o padrão de proteção que a lei estabelecer. Na primeira fase, a Open BRL atua no segmento institucional, e o consumidor final só entra se o token chegar a clientes.</p>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">VI</span><h2>O que acompanhar</h2>
+</div>
+<div class="rows">
+<div class="row"><span class="n">1</span><span class="t"><strong>CADE.</strong> Notificação do arranjo, consulta das partes ou abertura de procedimento.</span></div>
+<div class="row"><span class="n">2</span><span class="t"><strong>PL 4.308/2024.</strong> Regra sobre competência concorrencial ou sobre preços da rede, nas comissões e em plenário.</span></div>
+<div class="row"><span class="n">3</span><span class="t"><strong>Banco Central.</strong> Enquadramento do token e eventual norma sobre tarifas do arranjo.</span></div>
+<div class="row"><span class="n">4</span><span class="t"><strong>Open BRL.</strong> Regimento do comitê gestor e tabela de preços.</span></div>
+<div class="row"><span class="n">5</span><span class="t"><strong>Proteção do titular.</strong> Padrão de direitos do usuário no texto do PL 4.308/2024: resgate, reclamações e a quem cabe fiscalizar.</span></div>
+<div class="row"><span class="n">6</span><span class="t"><strong>Início da operação.</strong> A consumação do arranjo abre o prazo de 1 ano.</span></div>
+</div>
+<div class="falsif"><b>O que derrubaria o alerta</b><ul class="lst">
+<li>Exame do arranjo pelo CADE antes da aprovação de lei sobre o tema.</li>
+<li>Texto do PL 4.308/2024 que preserve expressamente a competência do CADE.</li>
+<li>Regra de preços da rede publicada e definida por critério objetivo, fora do comitê de participantes.</li>
+</ul></div>
+</section>
+<section>
+<div class="sec-head"><span class="sec-num">VII</span><h2>Conclusão</h2>
+</div>
+<p class="eixo">Preço definido entre participantes. Lei em tramitação. Exame ainda não registrado.</p>
+<p>A Lei 12.529 permite ao CADE examinar a Open BRL. Os precedentes mostram que uma lei nova pode mudar quem examina ou o que pode ser examinado. Nada indica que isso vá acontecer. O que os precedentes indicam é que a ordem dos fatos decide. Se o exame vier antes da lei, ele se faz na extensão da lei atual. Se vier depois, pode já não ser possível na mesma extensão.</p>
+<div class="gloss"><b class="h">Glossário</b>
+<p><b>CADE</b> — Conselho Administrativo de Defesa Econômica, autarquia que aplica a Lei 12.529/2011.</p>
+<p><b>Ato de concentração</b> — operação entre empresas que o CADE examina, como fusão, aquisição ou contrato associativo (Lei 12.529, art. 90).</p>
+<p><b>Contrato associativo</b> — contrato de dois anos ou mais, com empreendimento comum e compartilhamento de riscos e resultados entre partes concorrentes (Res. CADE 17/2016, art. 2º).</p>
+<p><b>Imunidade por ação estatal</b> — afastamento da infração concorrencial quando a conduta é a única que a regulação permite, sob supervisão do Estado.</p>
+<p><b>Stablecoin</b> — ativo virtual lastreado em ativos de reserva, criado para manter valor vinculado a uma moeda fiduciária (Res. BCB 520, art. 2º, II).</p>
+</div>
+<div class="srcs"><b>Fontes principais</b><p class="refs2">Lei 12.529/2011 (arts. 31, 36, 46, 88 e 90) e Lei 4.595/1964 (art. 18, § 2º), Planalto; Memorando de Entendimentos Banco Central–CADE de 28/02/2018, publicado pelo Banco Central; Resolução CADE 17/2016; STJ, REsp 1.094.218/DF e REsp 1.390.875/RS, conferidos em fonte secundária especializada; tramitação do PL 4.308/2024, conferida em notícia da Câmara, manifestação da ANBIMA e imprensa especializada; artigo "O rendimento sem endereço" (28/11/2026). Súmula 297 do STJ. Fontes consultadas em 29/11/2026.</p>
+</div>
+<div class="dl"><span class="tagl">Artigo de origem</span><p><b>Este alerta deriva de um artigo.</b> "O rendimento sem endereço" descreve a arquitetura anunciada da Open BRL, as perguntas sem resposta documentada e a ausência de decisão estatal pública até 28/11/2026, com o artigo completo em PDF.</p>
+<a class="btn" href="https://gof8008.github.io/artigos/o-rendimento-sem-endereco-v8.html" target="_blank" rel="noopener">Ler o artigo &rarr;</a><p class="ver">Alerta · 29 de novembro de 2026.</p>
+</div>
+</section>  </main>
+  <footer>
+    <div class="fquote"><p>“O exame que vem antes da lei se faz na lei atual.”</p>
+</div>
+    <div class="fauth">
+      <b>Giuliano Tomazelli</b>
+      <p>Graduado em Ciências Econômicas pela Unochapecó, com especialização em Políticas Públicas. Pesquisador independente e analista de mercado.</p>
+    </div>
+    <div class="fnote">Alerta regulatório — 29 de novembro de 2026. Análise com base em documentos públicos. Não constitui parecer jurídico nem recomendação de investimento.</div>
+  </footer>
+</div>
+</body>
+</html>
